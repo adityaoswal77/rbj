@@ -26,6 +26,18 @@ export function InstagramIcon({ className = "h-5 w-5" }: IconProps) {
   );
 }
 
+/** A cut gemstone, after the diamond in the shop's brand graphic. */
+export function GemIcon({ className = "h-10 w-10" }: IconProps) {
+  return (
+    <svg viewBox="0 0 40 32" className={className} aria-hidden="true" {...stroke} strokeWidth={1}>
+      <path d="M11 3h18l8 9-17 17L3 12l8-9Z" />
+      <path d="M3 12h34" />
+      <path d="m11 3 4 9 5-9 5 9 4-9" />
+      <path d="m15 12 5 17 5-17" />
+    </svg>
+  );
+}
+
 /** Trust point: BIS hallmark — a shield with a check. */
 export function HallmarkIcon({ className = "h-7 w-7" }: IconProps) {
   return (

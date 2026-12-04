@@ -83,7 +83,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#5a1a1f",
+  themeColor: "#4a0e1b",
 };
 
 /** Local business structured data, so the store surfaces in local search. */
@@ -93,6 +93,7 @@ const jsonLd = {
   "@id": `${site.url}/#store`,
   name: site.name,
   alternateName: `${brand.mark.mr} ${brand.sub.mr}`,
+  slogan: brand.tagline,
   description,
   url: `${site.url}/`,
   // The export writes app/opengraph-image.tsx to `/opengraph-image`, no extension.

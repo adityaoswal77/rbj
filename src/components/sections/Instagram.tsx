@@ -1,5 +1,5 @@
+import Image from "next/image";
 import { InstagramIcon } from "@/components/ui/Icons";
-import { Placeholder } from "@/components/ui/Placeholder";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { T, en, mr } from "@/components/T";
@@ -34,7 +34,15 @@ export function Instagram() {
                 mr={`${mr.instagram.imageLabel} ${toDevanagariDigits(n)} — @${site.instagramHandle}`}
               />
             </span>
-            <Placeholder label={`${en.instagram.imageLabel} ${n}`} aspect="aspect-square" compact />
+            <div className="relative aspect-square w-full bg-maroon">
+              <Image
+                src={`/images/insta-${n}.webp`}
+                alt=""
+                fill
+                sizes="(min-width: 768px) 33vw, 50vw"
+                className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+              />
+            </div>
             <span
               aria-hidden="true"
               className="absolute inset-0 flex items-center justify-center bg-maroon/0 text-ivory opacity-0 transition-all duration-300 group-hover:bg-maroon/55 group-hover:opacity-100"

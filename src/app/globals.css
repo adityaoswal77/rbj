@@ -10,9 +10,14 @@
   /* Palette */
   --color-ivory: #faf7f2;
   --color-ivory-deep: #f2ece3;
-  --color-maroon: #5a1a1f;
-  --color-maroon-deep: #430f13;
+  /* Sampled from the shop's brand graphic (#50111e at its top, #420b15 at
+     its foot). The earlier #5a1a1f read as pink once laid over the hero. */
+  --color-maroon: #4a0e1b;
+  --color-maroon-deep: #360912;
   --color-gold: #b08d57;
+  /* The brand graphic's gold, for type and buttons on maroon only: 8:1 on
+     maroon, but far too light to use on ivory. */
+  --color-gold-bright: #d9b25f;
   /* Gold at #b08d57 is only 2.89:1 on ivory — below AA. This darker tone is
      5.22:1 on ivory and 4.75:1 on ivory-deep, for text and focus rings. */
   --color-gold-text: #7d643e;
@@ -84,6 +89,23 @@ body {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* The fine woven texture of the brand graphic's maroon, plus a soft light from
+   the top. Background-image only, so pair it with a bg colour: `bg-maroon bg-linen`. */
+@utility bg-linen {
+  background-image:
+    radial-gradient(120% 80% at 25% 0%, rgb(255 255 255 / 0.07), transparent 60%),
+    repeating-linear-gradient(45deg, rgb(255 255 255 / 0.03) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(-45deg, rgb(0 0 0 / 0.08) 0 1px, transparent 1px 4px);
+}
+
+/* Gold type with the bevelled light of the brand graphic's lettering. */
+@utility text-gold-sheen {
+  background-image: linear-gradient(180deg, #f6e3a6 0%, #e0b55e 45%, #b9873c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 /* Utility: small caps eyebrow label used above section headings */

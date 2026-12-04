@@ -3,6 +3,14 @@ import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { T, en, mr } from "@/components/T";
 
+/** Photographs by collection id. A card without one shows a maroon stand-in. */
+const IMAGES: Record<string, string> = {
+  gold: "/images/collection-gold.webp",
+  pendants: "/images/pendant-ram.webp",
+  bridal: "/images/collection-bridal.webp",
+  gemstone: "/images/collection-rings.webp",
+};
+
 export function Collections() {
   return (
     <Section id="collections">
@@ -26,6 +34,7 @@ export function Collections() {
               <T en={item.description} mr={mr.collections.items[i].description} />
             }
             imageLabel={item.imageLabel}
+            image={IMAGES[item.id]}
           />
         ))}
       </div>

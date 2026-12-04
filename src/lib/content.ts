@@ -121,11 +121,11 @@ const en: Content = {
         imageLabel: "Gold jewellery",
       },
       {
-        id: "silver",
-        title: "Silver Jewellery",
+        id: "pendants",
+        title: "Chains & Pendants",
         description:
-          "Payal, jodvi, pooja articles and gifting silver, finished clean and weighed openly.",
-        imageLabel: "Silver jewellery",
+          "Heavy handmade chains and devotional pendants in 22K gold — and the same pendants in silver.",
+        imageLabel: "Gold chain with a pendant",
       },
       {
         id: "bridal",
@@ -136,10 +136,10 @@ const en: Content = {
       },
       {
         id: "gemstone",
-        title: "Gemstone & Precious Stone Rings",
+        title: "Gold & Gemstone Rings",
         description:
-          "Certified stones set into rings, made to the recommendation you bring us.",
-        imageLabel: "Gemstone rings",
+          "Gold rings for every hand, and certified stones set to the recommendation you bring us.",
+        imageLabel: "Gold and gemstone rings",
       },
     ],
   },
@@ -252,11 +252,11 @@ const mr: Content = {
         imageLabel: "सोन्याचे दागिने",
       },
       {
-        id: "silver",
-        title: "चांदीचे दागिने",
+        id: "pendants",
+        title: "चेन व पेंडंट",
         description:
-          "पैंजण, जोडवी, पूजेचे साहित्य आणि भेटवस्तूंची चांदी — नीटनेटकी घडण आणि तुमच्यासमोर वजन.",
-        imageLabel: "चांदीचे दागिने",
+          "हाताने घडवलेल्या भरीव सोन्याच्या चेन आणि २२ कॅरेट सोन्यातील देवांचे पेंडंट — तेच पेंडंट चांदीतही.",
+        imageLabel: "पेंडंटसह सोन्याची चेन",
       },
       {
         id: "bridal",
@@ -267,10 +267,10 @@ const mr: Content = {
       },
       {
         id: "gemstone",
-        title: "रत्नजडित अंगठ्या",
+        title: "सोन्याच्या व रत्नांच्या अंगठ्या",
         description:
-          "तुम्हाला मिळालेल्या सल्ल्यानुसार प्रमाणित खडे अंगठीत बसवून मिळतात.",
-        imageLabel: "खड्यांच्या अंगठ्या",
+          "प्रत्येक हातासाठी सोन्याच्या अंगठ्या, आणि तुम्ही सांगाल त्या सल्ल्यानुसार प्रमाणित खडे बसवून.",
+        imageLabel: "सोन्याच्या व रत्नांच्या अंगठ्या",
       },
     ],
   },

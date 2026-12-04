@@ -51,12 +51,13 @@ src/
   lib/
     site.ts           every real-world detail — phone, address, links, map pin
     content.ts        every word on the page, English and Marathi
-    brand.ts          the wordmark in both languages (safe for client code)
+    brand.ts          the wordmark and the Elite Gold Craft tagline (safe for client code)
     lang-store.ts     reads and writes <html data-lang>
 scripts/
   preload-fonts.mjs   after the build: preloads the fonts for the saved language
 public/
   _headers            security, cache and search-engine headers (see DEPLOY.md)
+  images/             the shop's photographs, compressed WebP (see CONTENT.md)
 ```
 
 Two rules keep it easy to maintain:
@@ -66,18 +67,32 @@ Two rules keep it easy to maintain:
 
 ## Design system
 
-Defined once in `src/app/globals.css` under `@theme`:
+Defined once in `src/app/globals.css` under `@theme`, and taken from the
+shop's brand graphic (maroon and gold, tagline "Elite Gold Craft"):
 
-- **Ivory** `#FAF7F2` background · **Maroon** `#5A1A1F` primary ·
-  **Antique gold** `#B08D57` accent · **Charcoal** `#2B2B2B` text
+- **Maroon** `#4A0E1B` primary and the hero · **Bright gold** `#D9B25F` for type
+  and buttons *on maroon only* · **Antique gold** `#B08D57` accent, with
+  `#7D643E` for gold text on ivory · **Ivory** `#FAF7F2` background ·
+  **Charcoal** `#2B2B2B` text
+- `bg-linen` (the graphic's fine woven texture, used with `bg-maroon`) and
+  `text-gold-sheen` (the bevelled gold of its lettering, used on the hero title)
 - Spacing on an 8px grid throughout; sections are 80px tall on mobile, 128px from
   `md` up, via the `<Section>` component
-- Reusable pieces: `Button` (primary / outline / quiet), `SectionHeading`,
-  `CollectionCard`, `Placeholder`, `Section` + `Container`
-- **Text over the hero** sits on a flat `bg-maroon/80` scrim, with secondary
-  light text at `ivory/80`. That keeps the gold eyebrow at 4.7:1 and the header
-  text at 5.5:1 even over a light image (AA needs 4.5:1). Don't drop either
+- Reusable pieces: `Button` (primary / outline / quiet / gold), `SectionHeading`,
+  `CollectionCard` (photo, or a maroon stand-in with a gold gem when a
+  collection has none), `Placeholder`, `Section` + `Container`
+- **Text over the hero** sits on solid maroon (`#4A0E1B`), and the transparent
+  header on a `maroon-deep/80` fade above the photo. Secondary light text stays
+  at `ivory/80` or stronger: that keeps the gold eyebrow and the header text
+  above AA (4.5:1) even over the bright top of the photograph. Don't drop either
   below `/80` without re-measuring.
+
+One trap: `text-gold-sheen` paints its gradient only inside the element's box,
+and anything that sticks out of the box is not painted at all. Devanagari vowel
+signs (ी, े, the reph) rise well above the letters, so the hero title gives
+Marathi extra top padding and a looser line height (`mr:` classes in
+`Hero.tsx`). If the title's font, size or line height changes, check the
+Marathi title for clipped tops.
 
 ## The language toggle
 
@@ -157,21 +172,21 @@ What the site does for search engines, and where each piece lives:
 | --- | --- |
 | Title (58 chars) and description | `layout.tsx`, `metadata` |
 | Canonical URL | `layout.tsx`, `alternates.canonical` |
-| `JewelryStore` structured data — address, phone, map pin, Marathi name | `layout.tsx`, `jsonLd`; details from `site.ts` |
-| Share image (WhatsApp, Facebook, X) | `opengraph-image.tsx`, rendered to PNG at build |
+| `JewelryStore` structured data — address, phone, map pin, Marathi name, slogan | `layout.tsx`, `jsonLd`; details from `site.ts` and `brand.ts` |
+| Share image (WhatsApp, Facebook, X) | `opengraph-image.tsx`, a maroon-and-gold card rendered to PNG at build (45 KB) |
 | robots.txt, sitemap.xml | `robots.ts`, `sitemap.ts` |
 | 404 with `noindex` and a link home | `not-found.tsx` |
 | `noindex` on the export's duplicate files | `public/_headers` |
 
 Checked on 30 Sep 2026 against Lighthouse (mobile): performance 97, SEO 100,
-LCP 2.2 s, CLS 0.005. What is left needs accounts or the shop's input
-(Search Console, Business Profile, real address, hours, photographs); see
-`TODO.md`.
+LCP 2.2 s, CLS 0.005 — before the photographs went in, so worth rerunning.
+What is left needs accounts or the shop's input (Search Console, Business
+Profile, confirmed opening hours); see `TODO.md`.
 
 ## Documentation
 
 | File | For |
 | --- | --- |
-| `CONTENT.md` | Changing text, details, hours and photographs |
-| `DEPLOY.md` | Putting it live on Cloudflare, and the custom domain |
+| `CONTENT.md` | Changing text, details, hours, photographs and the brand colours |
+| `DEPLOY.md` | Putting it live on Cloudflare, the custom domain and www redirect, and the WAF rule against scanners |
 | `TODO.md` | What is still outstanding, and known limitations |

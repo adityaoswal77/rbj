@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
+import Image from "next/image";
 import { Button } from "@/components/ui/Button";
 import { ClockIcon, PhoneIcon, PinIcon, WhatsAppIcon } from "@/components/ui/Icons";
-import { Placeholder } from "@/components/ui/Placeholder";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Only, T, en, mr } from "@/components/T";
@@ -37,7 +37,16 @@ export function VisitUs() {
       />
 
       <div className="mt-16 grid gap-12 md:mt-20 md:grid-cols-2 md:gap-20">
-        <Placeholder label={en.visit.imageLabel} aspect="aspect-[4/3]" />
+        {/* Until there is a shopfront photograph, one of the shop's own pieces. */}
+        <div className="relative aspect-[4/3] w-full overflow-hidden bg-maroon">
+          <Image
+            src="/images/visit-bangles.webp"
+            alt=""
+            fill
+            sizes="(min-width: 768px) 50vw, 100vw"
+            className="object-cover"
+          />
+        </div>
 
         <div className="flex flex-col">
           <DetailRow
@@ -132,12 +141,19 @@ export function VisitUs() {
 
       {/* A facade, not an embedded map: no third-party request, no cookies, and
           on a phone the link opens the Maps app, which beats pan-and-zoom in a
-          frame. The placeholder is where a screenshot of the map would go. */}
-      <div className="relative mt-16 aspect-[4/3] w-full md:mt-20 md:aspect-[21/9]">
-        <Placeholder label={en.visit.mapLabel} fill />
+          frame. A screenshot of the map listing could sit behind it later. */}
+      <div className="relative mt-16 aspect-[4/3] w-full overflow-hidden bg-maroon bg-linen md:mt-20 md:aspect-[21/9]">
+        <div aria-hidden="true" className="absolute inset-2 border border-gold-bright/30" />
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-6 px-6 text-center">
-          <PinIcon className="h-8 w-8 text-maroon" />
-          <Button href={site.mapLink} target="_blank" rel="noopener noreferrer">
+          <PinIcon className="h-8 w-8 text-gold-bright" />
+          <p className="max-w-[32ch] font-display text-xl leading-relaxed text-ivory/85 md:text-2xl">
+            {(["en", "mr"] as const).map((lang) => (
+              <Only key={lang} lang={lang} as="span">
+                {addressLines[lang].slice(0, -1).join(", ")}
+              </Only>
+            ))}
+          </p>
+          <Button href={site.mapLink} target="_blank" rel="noopener noreferrer" variant="gold">
             <T en={en.cta.seeOnMap} mr={mr.cta.seeOnMap} />
           </Button>
         </div>

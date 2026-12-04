@@ -1,6 +1,6 @@
+import Image from "next/image";
 import { Button } from "@/components/ui/Button";
 import { WhatsAppIcon } from "@/components/ui/Icons";
-import { Placeholder } from "@/components/ui/Placeholder";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Only, T, en, mr } from "@/components/T";
@@ -10,7 +10,15 @@ export function MadeToOrder() {
   return (
     <Section className="bg-ivory-deep">
       <div className="grid items-center gap-12 md:grid-cols-2 md:gap-20">
-        <Placeholder label={en.madeToOrder.imageLabel} aspect="aspect-[4/5]" />
+        <div className="relative aspect-[4/5] w-full overflow-hidden bg-maroon">
+          <Image
+            src="/images/made-to-order.webp"
+            alt=""
+            fill
+            sizes="(min-width: 768px) 50vw, 100vw"
+            className="object-cover"
+          />
+        </div>
 
         <div>
           <SectionHeading

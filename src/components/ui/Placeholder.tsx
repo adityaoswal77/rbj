@@ -1,4 +1,4 @@
-import { FrameIcon } from "./Icons";
+import { FrameIcon, GemIcon } from "./Icons";
 
 type PlaceholderProps = {
   /** Note to whoever adds the photograph. Not read out — see below. */
@@ -10,6 +10,11 @@ type PlaceholderProps = {
   className?: string;
   /** Hides the caption on small blocks such as the Instagram tiles. */
   compact?: boolean;
+  /**
+   * "brand" is a maroon panel with a gold frame, for slots still waiting on a
+   * photograph that sit beside real photographs; "light" is the plain stand-in.
+   */
+  tone?: "light" | "brand";
 };
 
 /**
@@ -31,15 +36,20 @@ export function Placeholder({
   fill = false,
   className = "",
   compact = false,
+  tone = "light",
 }: PlaceholderProps) {
   const box = fill ? "absolute inset-0 h-full w-full" : `relative ${aspect} w-full`;
+  const brand = tone === "brand";
 
   return (
     <div
       aria-hidden="true"
-      className={`${box} overflow-hidden bg-placeholder ${className}`}
+      className={`${box} overflow-hidden ${brand ? "bg-maroon bg-linen" : "bg-placeholder"} ${className}`}
     >
-      <div className="absolute inset-2 border border-gold/20" aria-hidden="true" />
+      <div
+        className={`absolute inset-2 border ${brand ? "border-gold-bright/30" : "border-gold/20"}`}
+        aria-hidden="true"
+      />
       <div
         className={`absolute inset-0 flex flex-col gap-3 ${
           fill
@@ -47,9 +57,22 @@ export function Placeholder({
             : "items-center justify-center px-6 text-center"
         }`}
       >
-        <FrameIcon className={compact ? "h-5 w-5 text-charcoal/25" : "h-7 w-7 text-charcoal/25"} />
+        {brand ? (
+          // A gold ornament rather than a "missing picture" frame.
+          <span className="flex items-center gap-4 text-gold-bright/70">
+            <span className="h-px w-10 bg-current opacity-60" />
+            <GemIcon className="h-9 w-11" />
+            <span className="h-px w-10 bg-current opacity-60" />
+          </span>
+        ) : (
+          <FrameIcon className={`${compact ? "h-5 w-5" : "h-7 w-7"} text-charcoal/25`} />
+        )}
         {!compact && (
-          <span className="eyebrow max-w-[22ch] leading-relaxed text-charcoal/40">
+          <span
+            className={`eyebrow max-w-[22ch] leading-relaxed ${
+              brand ? "text-gold-soft/80" : "text-charcoal/40"
+            }`}
+          >
             {label}
           </span>
         )}

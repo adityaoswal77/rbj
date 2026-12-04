@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
+import { brand } from "@/lib/brand";
 import { content } from "@/lib/content";
 import { site } from "@/lib/site";
 
@@ -8,11 +9,13 @@ import { site } from "@/lib/site";
  * The picture WhatsApp, Facebook and X show when someone shares the link.
  * Rendered to a PNG at build time — nothing runs on a server.
  *
- * A typographic card for now, because every photograph on the site is still a
- * placeholder. Once there is a real hero shot, replace this file with an
- * `opengraph-image.jpg` (1200×630) and the photograph is used instead. The URL
- * then gains its extension, so also update `image` in layout.tsx's `jsonLd`
- * and drop the `/opengraph-image` Content-Type rule in public/_headers.
+ * Typographic on purpose, in the maroon and gold of the brand graphic. A
+ * photograph would be nicer, but this renderer only writes PNG and a photo
+ * pushes the file past 1 MB, while WhatsApp is widely reported to skip
+ * preview images over about 300 KB. A photographic card has to be a
+ * compressed `opengraph-image.jpg` instead (and then the URL gains its
+ * extension: update `image` in layout.tsx's `jsonLd` and drop the
+ * `/opengraph-image` Content-Type rule in public/_headers).
  */
 
 const { hero } = content.en;
@@ -20,7 +23,7 @@ const { hero } = content.en;
 // `output: "export"` refuses to build this route without it.
 export const dynamic = "force-static";
 
-export const alt = `${site.name} — ${hero.tagline}`;
+export const alt = `${site.name} — ${brand.tagline}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -31,8 +34,8 @@ const light = readFile(join(fontDir, "cormorant-garamond-latin-300-normal.woff")
 const medium = readFile(join(fontDir, "cormorant-garamond-latin-500-normal.woff"));
 
 const ivory = "#faf7f2";
-const maroon = "#5a1a1f";
-const gold = "#b08d57";
+const maroon = "#4a0e1b";
+const goldBright = "#d9b25f";
 const goldSoft = "#d8c4a4";
 
 export default async function Image() {
@@ -48,22 +51,21 @@ export default async function Image() {
           fontFamily: "Cormorant",
         }}
       >
-        {/* The same inset hairline the placeholders on the page use. */}
         <div
           style={{
             flex: 1,
             display: "flex",
             flexDirection: "column",
+            alignItems: "center",
             justifyContent: "center",
-            padding: "0 88px",
-            border: `1px solid ${gold}66`,
+            border: `1px solid ${goldBright}66`,
           }}
         >
           <div
             style={{
-              fontSize: 26,
+              fontSize: 24,
               fontWeight: 500,
-              letterSpacing: "0.22em",
+              letterSpacing: "0.24em",
               textTransform: "uppercase",
               color: goldSoft,
             }}
@@ -72,31 +74,38 @@ export default async function Image() {
           </div>
           <div
             style={{
-              marginTop: 28,
-              fontSize: 132,
-              fontWeight: 300,
-              lineHeight: 1,
-              letterSpacing: "-0.015em",
-              color: ivory,
-            }}
-          >
-            {site.name}
-          </div>
-          <div style={{ marginTop: 44, width: 96, height: 2, background: `${goldSoft}99` }} />
-          <div style={{ marginTop: 40, fontSize: 46, fontWeight: 300, color: `${ivory}d9` }}>
-            {hero.tagline}
-          </div>
-          <div
-            style={{
-              marginTop: 56,
-              fontSize: 24,
+              marginTop: 26,
+              fontSize: 136,
               fontWeight: 500,
-              letterSpacing: "0.22em",
+              lineHeight: 1,
+              letterSpacing: "0.04em",
               textTransform: "uppercase",
-              color: gold,
+              color: goldBright,
             }}
           >
-            {`Est. ${site.establishedYear}`}
+            {brand.mark.en}
+          </div>
+          <div style={{ marginTop: 14, display: "flex", alignItems: "center" }}>
+            <div style={{ width: 120, height: 2, background: `${goldBright}aa` }} />
+            <div
+              style={{
+                margin: "0 24px",
+                fontSize: 34,
+                fontWeight: 500,
+                letterSpacing: "0.3em",
+                textTransform: "uppercase",
+                color: goldBright,
+              }}
+            >
+              {brand.sub.en}
+            </div>
+            <div style={{ width: 120, height: 2, background: `${goldBright}aa` }} />
+          </div>
+          <div style={{ marginTop: 30, fontSize: 50, fontWeight: 500, color: ivory }}>
+            {brand.tagline}
+          </div>
+          <div style={{ marginTop: 26, fontSize: 30, fontWeight: 300, color: `${ivory}bb` }}>
+            {`${hero.tagline} · Est. ${site.establishedYear}`}
           </div>
         </div>
       </div>

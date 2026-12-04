@@ -6,4 +6,6 @@
 export const brand = {
   mark: { en: "Rajbhi", mr: "राजभी" },
   sub: { en: "Jewellers", mr: "ज्वेलर्स" },
+  /** From the shop's brand graphic. English in both languages, like the graphic. */
+  tagline: "Elite Gold Craft",
 } as const;

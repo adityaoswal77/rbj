@@ -1,7 +1,7 @@
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
 import type { Lang } from "@/lib/content";
 
-type Variant = "primary" | "outline" | "quiet";
+type Variant = "primary" | "outline" | "quiet" | "gold";
 type Size = "md" | "sm";
 
 const base =
@@ -16,6 +16,9 @@ const variants: Record<Variant, string> = {
     "bg-transparent text-maroon border-maroon/40 hover:border-maroon hover:bg-maroon hover:text-ivory",
   quiet:
     "bg-transparent text-ivory border-ivory/45 hover:bg-ivory hover:text-maroon hover:border-ivory",
+  /** The main action on maroon, where a maroon button would vanish. */
+  gold:
+    "bg-gold-bright text-maroon-deep border-gold-bright hover:bg-gold-soft hover:border-gold-soft",
 };
 
 const sizes: Record<Size, string> = {

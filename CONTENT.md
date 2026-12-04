@@ -11,8 +11,8 @@ buttons, the Visit Us panel, the footer, and the data Google reads for search
 results.
 
 ```ts
-phone: "7083091096",          // digits only, no +91
-whatsapp: "917083091096",     // with country code, no +
+phone: "7057916999",          // digits only, no +91
+whatsapp: "917057916999",     // with country code, no +
 establishedYear: 1968,
 ```
 
@@ -20,7 +20,7 @@ The address is written in both languages, line by line — change the English an
 the Marathi together:
 
 ```ts
-line1: { en: "Main Road", mr: "मेन रोड" },
+line1: { en: "Main Rd, near Dalvi Hospital, Kumbharwada", mr: "मेन रोड" },
 ```
 
 `geo` is the map pin Google reads from the structured data. It was copied from
@@ -67,29 +67,39 @@ The four collection cards come from the `items` list in the `collections` block.
 Add or remove an entry in **both** `en` and `mr`, keeping the `id` the same in
 each. The grid re-flows on its own.
 
-## 3. Photographs
+## 3. Photographs and brand
 
-Right now every photograph is a grey placeholder block that holds the correct
-shape. To put a real photograph in, drop the file into `public/` and swap the
-`<Placeholder />` for a `next/image`:
+The colours and the **Elite Gold Craft** tagline follow the shop's brand
+graphic (maroon `#4a0e1b`, gold `#d9b25f`, in `app/globals.css`). The tagline
+is written once, in `src/lib/brand.ts`, and shows in the hero, the footer, the
+share image and the data Google reads.
 
-```tsx
-import Image from "next/image";
-
-<Image src="/gold-jewellery.jpg" alt="" width={1200} height={900} />
-```
-
-Keep to these shapes so nothing shifts:
+Photographs live in `public/images/` as compressed WebP files, from the shop's
+WhatsApp photos (21 Nov and 2 Dec 2026). On five, the supplier's logo and the
+printed gram weights were removed. The Ram pendant was cut out of a worn shot
+and set on a clean maroon backdrop; the ring tray is cropped from the Navratri
+Day 6 poster. (A silver pendant cut-out was tried and dropped on 4 Dec 2026 —
+polished silver photographed on a hand does not cut out cleanly. A silver piece
+shot on a plain dark cloth would.)
 
 | Where | File | Shape |
 | --- | --- | --- |
-| Hero (top of page) | `components/sections/Hero.tsx` | fills the screen |
-| Collection cards (×4) | `components/ui/CollectionCard.tsx` | 4:3, landscape |
-| Made to order | `components/sections/MadeToOrder.tsx` | 4:5, portrait |
-| Instagram tiles (×6) | `components/sections/Instagram.tsx` | square |
-| Store photograph | `components/sections/VisitUs.tsx` | 4:3, landscape |
-| Map (a screenshot of the Google listing, under the See on map button) | `components/sections/VisitUs.tsx` | 4:3 on phones, 21:9 from tablet up |
-| Share image | replace `app/opengraph-image.tsx` with `app/opengraph-image.jpg` | 1200×630 |
+| Hero (top of page) | `hero.webp` — `components/sections/Hero.tsx` | portrait; cropped to fit |
+| Collection cards | `collection-gold.webp`, `pendant-ram.webp`, `collection-bridal.webp`, `collection-rings.webp` — `components/sections/Collections.tsx` (the `IMAGES` list, keyed by collection `id`) | 4:3, landscape |
+| Made to order | `made-to-order.webp` — `components/sections/MadeToOrder.tsx` | 4:5, portrait |
+| Instagram tiles (×6) | `insta-1.webp` … `insta-6.webp` — `components/sections/Instagram.tsx` | square |
+| Visit Us | `visit-bangles.webp` — `components/sections/VisitUs.tsx` (a shopfront photograph can replace it) | 4:3, landscape |
+
+To swap a photograph, replace the file in `public/images/` with one of the same
+shape and name, or point the component at the new file. A collection card with
+no entry in `IMAGES` falls back to a maroon panel with a gold gem.
+
+The map under Visit Us is a maroon panel with the address and a See on map
+button, not a picture: tapping it opens the Google listing.
+
+The share image (what WhatsApp shows for a link) is drawn from text by
+`app/opengraph-image.tsx`. It stays typographic on purpose: a photograph would
+make the file too large for WhatsApp's link previews (see the note in that file).
 
 Because the site is exported as plain files, there is no image optimiser running
 on the server — **resize and compress photographs before adding them**. Aim for

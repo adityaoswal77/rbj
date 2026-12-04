@@ -2,6 +2,7 @@ import { InstagramIcon, WhatsAppIcon } from "@/components/ui/Icons";
 import { Container } from "@/components/ui/Section";
 import { Logo } from "@/components/ui/Logo";
 import { Only, T, en, mr } from "@/components/T";
+import { brand } from "@/lib/brand";
 import { addressLines, phoneDisplay, site, telHref, whatsappHref } from "@/lib/site";
 import { toDevanagariDigits } from "@/lib/content";
 
@@ -12,7 +13,10 @@ export function Footer() {
         <div className="grid gap-12 py-20 md:grid-cols-12 md:gap-10 md:py-24">
           <div className="md:col-span-5">
             <Logo tone="light" />
-            <p className="mt-6 max-w-[30ch] font-display text-lg leading-relaxed font-light text-ivory/75">
+            <p lang="en" className="mt-6 font-display text-xl tracking-[0.04em] text-gold-bright">
+              {brand.tagline}
+            </p>
+            <p className="mt-3 max-w-[30ch] font-display text-lg leading-relaxed font-light text-ivory/75">
               <T en={en.footer.tagline} mr={mr.footer.tagline} />
             </p>
             <p className="eyebrow mt-6 text-gold-soft">

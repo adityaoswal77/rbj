@@ -4,22 +4,27 @@ Things the site still needs. Grouped by who can do them.
 
 ## Needed from the shop
 
-- [ ] **Street address.** The site still says only "Main Road". The shop's Google
-      listing reads "Main Rd, below Dalvi Hospital, Kumbharwada, Saswad,
-      Maharashtra 412301" — if that is right, use it here so the site and the
-      listing match word for word (Google cross-checks them).
-      → `src/lib/site.ts`, `address.line1` / `address.line2` — each has an `en`
-        and an `mr` version; update both.
+- [ ] **Street address — Marathi landmark (optional).** The English matches
+      the Google listing ("Main Rd, near Dalvi Hospital, Kumbharwada", live
+      23 Nov 2026). The Marathi first line is just "मेन रोड" — the duplicate
+      सासवड is gone — so it has no landmark. If wanted, have a Marathi speaker
+      write the Dalvi Hospital / Kumbharwada part.
+      → `src/lib/site.ts`, `address.line1.mr`
 - [x] **PIN code.** 412301 matches the Google listing.
 - [ ] **Confirm opening hours.** Currently Mon–Sat 10:30–20:30, Sun 10:30–14:00 —
       a guess, not your actual hours. Include any weekly off or festival closures.
       → `src/lib/content.ts`, `visit.hours` in both `en` and `mr`
       Once confirmed, also add them to the structured data (see below).
-- [ ] **Photographs.** Every image is a grey placeholder. Needed: one hero shot,
-      four collection shots (gold, silver, bridal, gemstone rings), one of a
-      karigar working, one of the shopfront, and six recent Instagram posts.
-      See `CONTENT.md` for the shapes and file sizes. Give each real photograph
-      descriptive `alt` text if it shows something the copy does not.
+- [x] **Photographs.** Every slot on the page now shows one of the shop's own
+      pieces (2 Dec 2026). See `CONTENT.md` → "Photographs and brand".
+- [ ] **A shopfront photograph** (optional). Visit Us shows gold bangles for
+      now; a photo of the shop itself would help people find it.
+- [ ] **A silver photograph** (optional). The Silver Jewellery card was
+      replaced by Chains & Pendants on 4 Dec 2026, because the only silver photo
+      (a pendant held on fingertips) did not cut out well. Payal, jodvi or a
+      silver pendant laid on a plain dark cloth would let it come back: add it
+      to `IMAGES` in `components/sections/Collections.tsx` and restore the
+      `silver` entry in `src/lib/content.ts` (both languages).
 
 ## Needs someone with the accounts — cannot be done from this repo
 
@@ -33,14 +38,24 @@ Things the site still needs. Grouped by who can do them.
       name, address, phone and hours match this site exactly. Add the website
       link, photographs, and categories (Jewellery store; Gold dealer). For a
       local shop this drives more visits than the website itself does.
-- [ ] **Always Use HTTPS.** `http://rajbhijewellers.com/` currently serves the
-      page with a 200 instead of redirecting — a duplicate of the whole site.
-      Cloudflare → SSL/TLS → Edge Certificates → Always Use HTTPS: on. (The HSTS
-      header in `_headers` covers repeat visitors; this covers the first visit.)
-- [ ] **www.** `www.rajbhijewellers.com` has no DNS record, so it does not
-      resolve at all. See `DEPLOY.md` → "www → apex" (two dashboard steps).
-- [ ] **Retire the workers.dev address.** See `DEPLOY.md` → "After the domain is
-      live". The custom domain is serving, so this can be done now.
+- [x] **Always Use HTTPS.** On — checked 22 Nov 2026: `http://` answers 301 to
+      `https://`. (The HSTS header in `_headers` covers repeat visitors; this
+      covers the first visit.)
+- [x] **www.** `www.rajbhijewellers.com` now 301s to the same path on the apex,
+      query string kept (proxied `AAAA www → 100::` plus a redirect rule, set
+      up 23 Nov 2026). This also ends the 5xx errors bots were getting on www.
+      See `DEPLOY.md` → "www → apex".
+- [x] **Retire the workers.dev address.** `workers_dev` and `preview_urls` are
+      `false` in `wrangler.jsonc`, deployed 23 Nov 2026. Every site path on
+      `rbj.oswaluxd.workers.dev` now answers Cloudflare error 1042.
+- [x] **Block vulnerability scanners.** A WAF custom rule blocks `.env`-style
+      probes and two scanner user agents (added 22 Nov 2026); on 24 Nov it
+      blocked 258 requests from one scanner in under a minute. Rate limiting is
+      off on purpose. See `DEPLOY.md` → "Scanners and the WAF rule".
+- [ ] **Decide on Bot Fight Mode.** It was found switched on on 24 Nov 2026,
+      against the original plan to leave it off. Either keep it and confirm
+      WhatsApp/Facebook link previews still work (Facebook's Sharing Debugger),
+      or switch it off in Security → Settings. See `DEPLOY.md`.
 - [ ] **Check the WhatsApp number receives messages.** Open the site on a phone
       and tap WhatsApp Us — it should open a chat with a message already typed.
 - [ ] **Look at Web Analytics in a week.** It was switched on in the dashboard but
@@ -52,14 +67,19 @@ Things the site still needs. Grouped by who can do them.
 - [x] **Marathi proofread.** First-pass corrections applied 2026-11-27. The Marathi copy was written to read naturally rather
       than as a literal translation of the English. Someone who speaks it daily
       should read it once — particularly the About story, the collection
-      descriptions and the 404 page.
-- [ ] **A real logo.** The wordmark is currently set in type (Cormorant Garamond).
-      If the shop has a logo, it replaces `src/components/ui/Logo.tsx` and the
-      browser tab icon at `src/app/icon.svg`.
+      descriptions (the "चेन व पेंडंट" and "सोन्याच्या व रत्नांच्या अंगठ्या" cards
+      are new on 4 Dec 2026) and the 404 page.
+- [ ] **The logo itself.** The site's colours and the Elite Gold Craft tagline
+      now follow the shop's brand graphic (maroon and gold, crown-and-diamond
+      emblem). The graphic we have is a 359px phone screenshot, too small to
+      use as artwork. With the original file — ideally SVG, or a PNG at least
+      1000px wide — the emblem can replace the typed wordmark in
+      `src/components/ui/Logo.tsx` and the tab icon at `src/app/icon.svg`.
 - [ ] **A photographic share image.** `app/opengraph-image.tsx` renders a
-      typographic card (maroon, gold, the wordmark) because there are no
-      photographs yet. Once there is a hero shot, replace that file with an
-      `app/opengraph-image.jpg` at 1200×630.
+      typographic card in the brand's maroon and gold. A photo version must be
+      a compressed `app/opengraph-image.jpg` (1200×630, under ~300 KB for
+      WhatsApp) — the renderer only writes PNG, and with a photo that came to
+      1 MB.
 - [ ] **Finish the structured data** once the details are confirmed:
       `openingHoursSpecification` (only once the hours are real — marking up a
       guess puts wrong hours into Google) and `priceRange`. `geo`,
@@ -71,14 +91,19 @@ Things the site still needs. Grouped by who can do them.
 - [ ] **Two Devanagari families cost 183 KB** (Noto Sans Devanagari 121 KB, Tiro
       62 KB) for Marathi visitors. Using Noto for both headings and body would
       save 62 KB. A design call, not an obvious win.
-- [x] **Google Maps embed replaced with a facade** — the placeholder with a
-      "See on map" button over it. No third-party request, no cookies, and
-      `frame-src` is gone from the CSP. A screenshot of the map listing can
-      replace the placeholder later (see `CONTENT.md`).
+- [x] **Google Maps embed replaced with a facade** — a maroon panel with the
+      address and a "See on map" button. No third-party request, no cookies,
+      and `frame-src` is gone from the CSP.
 - [x] **Text contrast over the hero.** Scrim raised from maroon/70 to /80 and
       the header's secondary ivory text from /70 to /80. Eyebrow now 4.7:1,
-      "JEWELLERS" and the toggle 5.5:1 (were ~3.7:1). Recheck once the hero
-      photograph is in.
+      "JEWELLERS" and the toggle 5.5:1 (were ~3.7:1). The redesign later replaced the flat scrim
+      with a solid maroon hero; README → Design system keeps the rule that remains.
+- [ ] **Rerun Lighthouse.** The README's numbers (performance 97, LCP 2.2 s)
+      are from 30 Sep 2026, before the photographs; the hero image (216 KB) is
+      now the likely LCP element. It also flagged the eyebrow, the language
+      toggle and "JEWELLERS" in the header at ~3.7:1 against the old pink-maroon
+      scrim. The hero text now sits on solid `#4a0e1b` (gold on it is about 8:1,
+      ivory about 13:1); confirm the header over the top of the photo on phones.
 
 ## Content and links — a strategy, not a code change
 
@@ -118,4 +143,5 @@ site without inventing things, so they are listed for whoever takes them on.
   Business Profile rather than web search, which is why this is not ranked
   higher.
 - **No image optimisation.** A static export has no server to resize images, so
-  photographs have to be compressed by hand before they are added.
+  photographs have to be compressed by hand before they are added (the ones in
+  `public/images/` are WebP, 40–220 KB each).

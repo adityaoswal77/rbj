@@ -77,6 +77,8 @@ Every push to the branch then deploys on its own.
   "routes": [
     { "pattern": "rajbhijewellers.com", "custom_domain": true }
   ],
+  "workers_dev": false,                   // no rbj.<subdomain>.workers.dev copy
+  "preview_urls": false,                  // no per-version preview copies
   "observability": { "enabled": true, "logs": { "invocation_logs": true } }
 }
 ```
@@ -146,6 +148,60 @@ The rest of the file is for search engines:
   `includeSubDomains` or `preload`, so it binds only this hostname and can be
   walked back by lowering `max-age`.
 
+## Scanners and the WAF rule
+
+Bots sweep the whole internet looking for leaked secrets: `/.env`,
+`credentials.yml`, `.git/config`, WordPress logins. The biggest burst so far was
+on 19 Nov 2026, with about 5,300 requests in one hour, mostly from a bot calling
+itself `TLM-Audit-Scanner`. It found nothing, because nothing like that exists
+here. The site is only what the build writes to `out/` (html, js, css, txt, xml,
+svg, woff2), `.env*` is gitignored and never copied, and there is no server
+behind Cloudflare. Unknown paths already get the 404 page, and requests for
+static assets are free and unlimited, so a scan costs nothing.
+
+To keep scans out of the analytics anyway, the zone has one custom rule:
+**Security → Security rules → Custom rules → "Block vulnerability scanners"**,
+action **Block** (added 22 Nov 2026):
+
+```txt
+(lower(http.request.uri.path) contains "/." and not starts_with(http.request.uri.path, "/.well-known/"))
+or ends_with(lower(http.request.uri.path), ".php")
+or ends_with(lower(http.request.uri.path), ".env")
+or ends_with(lower(http.request.uri.path), ".yml")
+or ends_with(lower(http.request.uri.path), ".ini")
+or ends_with(lower(http.request.uri.path), ".sql")
+or lower(http.request.uri.path) contains "/wp-"
+or lower(http.request.uri.path) contains "package.json"
+or lower(http.user_agent) contains "tlm-audit-scanner"
+or lower(http.user_agent) contains "l9scan"
+```
+
+It matches only paths this site never serves (dotfiles other than
+`/.well-known/`, `.php`, `.env`, `.yml`, `.ini`, `.sql`, WordPress paths,
+`package.json`) and two scanner user agents. Regex (`matches`) needs the
+Business plan, so it uses `contains` and `ends_with`, and `lower()` catches
+`/.ENV`-style variants. Checked after deploying it: every scanned path answers
+403, while the homepage, every script, stylesheet and font, `robots.txt`,
+`sitemap.xml` and `/opengraph-image` still answer 200 and unknown paths still
+get the 404 page. **If you ever add a file the rule matches** — a `.yml`, a
+dotfile outside `/.well-known/` — change the rule first.
+
+**Bot Fight Mode is on** (found switched on in the dashboard on 24 Nov 2026;
+it challenged one request from an Azure IP that day). The original plan was to
+leave it off: on the Free plan it cannot be given exceptions — custom rules
+cannot skip it — so if it ever challenges WhatsApp's link-preview fetcher or
+another tool the shop relies on, the only fix is turning it off (Security →
+Settings → Bot fight mode). While it stays on, check a share preview after any
+change: paste the URL into Facebook's Sharing Debugger (see "After a deploy").
+
+Left off on purpose:
+
+- **Rate limiting.** The Free plan allows one rule with a fixed 10-second window
+  per IP. One homepage load is about 15 requests, and Indian mobile networks put
+  many customers behind one shared IP, so any threshold low enough to matter
+  would block real visitors before it blocked a scanner.
+- **Under Attack Mode.** There is no origin server for a flood to overwhelm.
+
 ## The custom domain
 
 rajbhijewellers.com is attached and serving the site (checked 30 Sep 2026).
@@ -160,19 +216,24 @@ Domains & Routes → Add → Custom domain**.
 ### www → apex
 
 A custom domain matches one exact hostname, so the apex will not catch
-`www.rajbhijewellers.com`. That part cannot be done from this config file — it is
-two steps in the dashboard:
+`www.rajbhijewellers.com`. That part cannot be done from this config file. It is
+two settings in the dashboard, both in place since 23 Nov 2026:
 
-1. **DNS** → add a **proxied** `AAAA` record: `www` → `100::`. That address is a
+1. **DNS** → a **proxied** `AAAA` record: `www` → `100::`. That address is a
    documented placeholder; because the record is proxied, no traffic ever reaches
    it.
-2. **Rules → Redirect Rules** → use the "Redirect from www to root" template, 301,
-   preserving path and query.
+2. **Rules → Redirect Rules → "Redirect www to apex"**, made from the "Redirect
+   from WWW to root" template: `https://www.*` → `https://${1}`, 301, preserve
+   query string on.
+
+`http://www…` takes two hops (Always Use HTTPS runs first, then this rule), which
+is harmless. Before this existed, requests naming `www` had nowhere to go and got
+a 5xx error — all 20 server errors in the week to 22 Nov 2026 were bots doing
+exactly that. If either setting is ever removed, those errors come back.
 
 ### After the domain is live
 
-Once you have loaded https://rajbhijewellers.com and confirmed it serves, add
-these two lines to `wrangler.jsonc` and deploy again:
+`wrangler.jsonc` now sets:
 
 ```jsonc
 "workers_dev": false,
@@ -181,15 +242,20 @@ these two lines to `wrangler.jsonc` and deploy again:
 
 That retires the `rbj.<your-subdomain>.workers.dev` address, which otherwise
 stays publicly crawlable and competes with your real domain in search results.
+It also sits outside the zone, so the WAF rule above does not cover it. Deployed
+23 Nov 2026: every site path on the workers.dev address now answers Cloudflare
+error 1042. (Its `/robots.txt` still answers 200, but that is Cloudflare's own
+generic file, not this site's.)
 
-**Do it in that order.** Turning them off before the domain is confirmed working
-leaves the site with no reachable address at all while the certificate is still
-being issued.
+These lines went in only after the domain was confirmed serving (22 Nov 2026).
+Turning them off before then would have left the site with no reachable address
+at all while the certificate was still being issued — keep that order if the
+site is ever moved to a new domain.
 
-Also switch on **Always Use HTTPS** at the zone level, under SSL/TLS → Edge
-Certificates. Until it is on, `http://rajbhijewellers.com/` serves the page with
-a 200 rather than redirecting. HSTS is already sent by `_headers`, so leave the
-dashboard HSTS setting off — having both would send the header twice.
+**Always Use HTTPS** is on at the zone level (SSL/TLS → Edge Certificates;
+checked 22 Nov 2026: `http://` answers 301 to `https://`). HSTS is already sent
+by `_headers`, so leave the dashboard HSTS setting off — having both would send
+the header twice.
 
 ## After a deploy
 
@@ -201,6 +267,7 @@ curl -sI http://rajbhijewellers.com/ | head -3             # expect 301 to https
 curl -s https://rajbhijewellers.com/robots.txt | tail -4   # expect the Sitemap line
 curl -sI https://rajbhijewellers.com/index.txt | grep -i x-robots   # expect noindex
 curl -sI https://rajbhijewellers.com/opengraph-image | grep -i content-type  # image/png
+curl -sI https://rajbhijewellers.com/.env | head -1        # expect 403 (WAF rule)
 ```
 
 To see what a WhatsApp or Facebook share will look like, paste the URL into

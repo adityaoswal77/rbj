@@ -15,18 +15,19 @@ export const site = {
   establishedYear: 1968,
 
   /** Mobile number, digits only, no country code. */
-  phone: "7083091096",
+  phone: "7057916999",
   /** WhatsApp in E.164 without the leading +. Same number as the phone. */
-  whatsapp: "917083091096",
+  whatsapp: "917057916999",
 
   instagramHandle: "rajbhijewellers",
   instagramUrl: "https://www.instagram.com/rajbhijewellers/",
 
   /** Each line in both languages. The English is what the structured data uses. */
   address: {
-    /** TODO: replace with the real street / shop-number line. */
-    line1: { en: "Main Road", mr: "मेन रोड" },
-    /** TODO: optional landmark line, e.g. "Opposite Sangameshwar Temple". Leave "" to skip. */
+    /** Street address with landmark; structured data uses line1. */
+    /** No town here: the city line below already says Saswad / सासवड. */
+    line1: { en: "Main Rd, near Dalvi Hospital, Kumbharwada", mr: "मेन रोड" },
+    /** Optional landmark line; leave "" to skip (content in line1). */
     line2: { en: "", mr: "" },
     city: { en: "Saswad", mr: "सासवड" },
     district: { en: "Pune", mr: "पुणे" },
@@ -61,7 +62,7 @@ export const yearsInBusiness = buildYear - site.establishedYear;
 /** `tel:` href with the Indian country code. */
 export const telHref = `tel:+91${site.phone}`;
 
-/** Phone formatted for display, e.g. +91 70830 91096. */
+/** Phone formatted for display, e.g. +91 70579 16999. */
 export const phoneDisplay = `+91 ${site.phone.replace(/^(\d{5})(\d{5})$/, "$1 $2")}`;
 
 /** Builds a wa.me link with a pre-filled enquiry message. */

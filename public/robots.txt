@@ -1,0 +1,15 @@
+# Everything is crawlable. The duplicate files the static export publishes
+# (/index.txt, /__next.*, /_not-found/) are kept out of the index with an
+# X-Robots-Tag: noindex header in public/_headers instead of a Disallow here:
+# a disallowed URL can still be indexed, because the crawler never gets to see
+# the noindex. /_next/static/ must stay open so Google can render the page.
+#
+# Content-Signal (contentsignals.org): search results yes, AI-input and AI
+# training no. Flip ai-input to yes to let AI assistants quote the shop's
+# address and hours in their answers.
+
+User-Agent: *
+Content-Signal: search=yes, ai-input=no, ai-train=no
+Allow: /
+
+Sitemap: https://rajbhijewellers.com/sitemap.xml

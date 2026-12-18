@@ -43,3 +43,8 @@
 
 /404/*
   X-Robots-Tag: noindex
+
+# The Markdown copy of the home page is for agents, served at / when they send
+# Accept: text/markdown. Its own URL is reachable too, so keep it out of the index.
+/index.md
+  X-Robots-Tag: noindex

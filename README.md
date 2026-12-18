@@ -39,8 +39,8 @@ src/
     page.tsx          section order, nothing else
     not-found.tsx     the 404 page, in both languages
     opengraph-image.tsx  the picture shown when the link is shared
-    robots.ts         allow everything, point at the sitemap
     sitemap.ts        the one URL, dated at build time
+    index.md/route.ts the home page as Markdown, for agents (served by worker/index.js)
     globals.css       palette, type and spacing tokens
   components/
     Header.tsx        sticky nav, language toggle, mobile menu
@@ -174,7 +174,7 @@ What the site does for search engines, and where each piece lives:
 | Canonical URL | `layout.tsx`, `alternates.canonical` |
 | `JewelryStore` structured data — address, phone, map pin, Marathi name, slogan | `layout.tsx`, `jsonLd`; details from `site.ts` and `brand.ts` |
 | Share image (WhatsApp, Facebook, X) | `opengraph-image.tsx`, a maroon-and-gold card rendered to PNG at build (45 KB) |
-| robots.txt, sitemap.xml | `robots.ts`, `sitemap.ts` |
+| robots.txt (with Content-Signal), sitemap.xml | `public/robots.txt`, `sitemap.ts` |
 | 404 with `noindex` and a link home | `not-found.tsx` |
 | `noindex` on the export's duplicate files | `public/_headers` |
 

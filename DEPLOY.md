@@ -4,21 +4,30 @@ The site builds to a folder of plain files (`out/`) and is served by Cloudflare
 Workers Static Assets. There is no server and no database — Cloudflare hands the
 files straight to the visitor from whichever data centre is nearest them.
 
-## Why there is no Worker script
+## The Worker script (Markdown for agents)
 
-`wrangler.jsonc` has an `assets` block but no `main`. That is deliberate.
+`wrangler.jsonc` has a small `main` (`worker/index.js`), and `run_worker_first`
+is set to `["/"]`, so the script runs for the home page and nothing else. Every
+other URL — CSS, JS, fonts, images, the 404 — is still served straight from the
+assets without invoking it.
 
-`main` points at a JavaScript file that runs on Cloudflare's edge for incoming
-requests. This site has nothing for it to do: every route is a file that already
-exists on disk, there is no API, no authentication, no form submission, and no
-content that changes per visitor. Cloudflare serves static assets directly and
-only invokes a Worker script when no asset matches the request — so adding an
-empty `main` would insert a compute step into every request that returns exactly
-what the asset server would have returned anyway.
+What it does: when a request for `/` sends `Accept: text/markdown` (and prefers
+it at least as much as `text/html`), it returns `out/index.md` instead of the
+HTML, with `Content-Type: text/markdown`, `Vary: Accept` and a `Content-Signal`
+header. Everyone else, browsers included, gets the HTML as before. `index.md` is
+built from `content.ts` and `site.ts` by `src/app/index.md/route.ts`, so it
+always matches the page; its own URL is `noindex` in `_headers`.
 
-You would add a `main` if the site ever needed to: handle a contact form, gate
-something behind a login, do server-side redirects that `_redirects` cannot
-express, or rewrite HTML per request. None of that is on the horizon.
+Check it after a deploy:
+
+```bash
+curl -s -H "Accept: text/markdown" https://rajbhijewellers.com/ | head -5
+curl -sI -H "Accept: text/markdown" https://rajbhijewellers.com/ | grep -iE 'content-type|vary'
+```
+
+If this is ever dropped in favour of Cloudflare's own **Markdown for Agents**
+toggle (a zone setting, plan-gated), remove `main`,
+`run_worker_first` and `worker/`.
 
 ## Deploying from your machine
 
@@ -264,7 +273,7 @@ curl -sI https://rajbhijewellers.com/ | grep -iE 'content-security|x-frame|cache
 curl -sI https://rajbhijewellers.com/nope | head -1        # expect 404, not 200
 curl -sI https://www.rajbhijewellers.com/ | head -3        # expect 301 to apex
 curl -sI http://rajbhijewellers.com/ | head -3             # expect 301 to https
-curl -s https://rajbhijewellers.com/robots.txt | tail -4   # expect the Sitemap line
+curl -s https://rajbhijewellers.com/robots.txt | tail -6   # expect Content-Signal and the Sitemap line
 curl -sI https://rajbhijewellers.com/index.txt | grep -i x-robots   # expect noindex
 curl -sI https://rajbhijewellers.com/opengraph-image | grep -i content-type  # image/png
 curl -sI https://rajbhijewellers.com/.env | head -1        # expect 403 (WAF rule)

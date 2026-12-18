@@ -1,15 +1,20 @@
 {
   // wrangler.jsonc — Cloudflare Worker serving the static export in ./out
-  // Assets-only on purpose: no `main`. See DEPLOY.md for why.
+  // The Worker script only answers `/`, to negotiate Markdown. See DEPLOY.md.
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "rbj",
+  "main": "worker/index.js",
   "compatibility_date": "2026-09-01",
   "assets": {
     "directory": "./out",
     // Matches Next's `trailingSlash: true`; this is also the default.
     "html_handling": "auto-trailing-slash",
     // Unknown URLs get out/404.html with a real 404 status.
-    "not_found_handling": "404-page"
+    "not_found_handling": "404-page",
+    // Only the home page runs the script (Accept: text/markdown); every other
+    // URL is served from the assets directly, as before.
+    "run_worker_first": ["/"],
+    "binding": "ASSETS"
   },
   "routes": [
     { "pattern": "rajbhijewellers.com", "custom_domain": true }
